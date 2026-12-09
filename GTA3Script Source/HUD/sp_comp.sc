@@ -9,7 +9,7 @@ SCRIPT_START
 SCRIPT_NAME sp_comp
 WAIT 0
 LVAR_INT player_actor toggleSpiderMod isInMainMenu toggleHUD hud_mode is_in_interior
-LVAR_INT is_hud_enabled is_opening_door isInInterior
+LVAR_INT is_hud_enabled is_opening_door 
 LVAR_INT iTempVar iTempVar2 iTempVar3
 LVAR_INT rwCompass // compass texture pointer 
 LVAR_INT i j    // mask texture pointers   
@@ -56,7 +56,7 @@ main_loop:
                         IF IS_ON_SCRIPTED_CUTSCENE  // checks if the "widescreen" mode is active
                         OR IS_ON_CUTSCENE 
                         //OR IS_HUD_VISIBLE 
-                        OR isInInterior = TRUE
+                        OR is_in_interior = TRUE
                         OR is_hud_enabled = FALSE
                         //OR is_opening_door = TRUE
                             USE_TEXT_COMMANDS FALSE
@@ -517,7 +517,7 @@ CONST_INT dCompass 1
 
 
 
-                                    y top middle half 1         y top middle half 2
+                                    y top middle half 1    =    y top middle half 2
             x top left corner    __________________________||_________________________ x top right corner
                                  |                                                   |
                                  |                                                   |
@@ -526,10 +526,12 @@ CONST_INT dCompass 1
                                  |                                                   |
          x bottom left corner    |_________________________||________________________| x bottom right corner
 
-                                   y bottom middle half 1         y bottom middle half 2
+                                   y bottom middle half 1   =     y bottom middle half 2
   
+                                                Increase Value = Move Up
+                                                Decrease Value = Move Down
 
 
-    */ 
 
+*/ 
 
